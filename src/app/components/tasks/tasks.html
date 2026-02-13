@@ -1,0 +1,60 @@
+<div class="task-container">
+  <div class="task-card">
+    <h1 class="task-heading">To-Do List</h1>
+
+    <div class="task-table-div">
+      <table class="task-table">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="task-add-row">
+            <td colspan="3">
+              <input
+                class="task-add-input"
+                type="text"
+                placeholder="Enter task here!"
+                [value]="title()"
+                (input)="title.set($event.target.value)"
+              />
+            </td>
+            <td>
+              <button class="task-add-btn" (click)="addTask()">Add Task</button>
+            </td>
+          </tr>
+          @if (tasks().length == 0) {
+            <tr>
+              <td colspan="4" class="empty-task">
+                No Tasks, please add task from the above panel!
+              </td>
+            </tr>
+          } @else {
+            @for (task of tasks(); track task.id) {
+              <tr class="task-row">
+                <td>{{ $index + 1 }}</td>
+                <td>{{ task.title }}</td>
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.completed]="task.isCompleted"
+                    (click)="toggleStatus(task.id)"
+                  >
+                    {{ task.isCompleted ? 'Completed' : 'Pending' }}
+                  </span>
+                </td>
+                <td>
+                  <button class="task-remove-btn" (click)="deleteTask(task.id)">Remove</button>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
