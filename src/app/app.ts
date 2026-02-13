@@ -4,7 +4,7 @@ import { Tasks } from './components/tasks/tasks';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Tasks],
+  imports: [Tasks],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
